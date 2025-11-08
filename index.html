@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STL Viewer</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./libs/three/three.module.js",
+          "three/examples/jsm/controls/OrbitControls.js": "./libs/three/examples/jsm/controls/OrbitControls.js",
+          "three/examples/jsm/loaders/STLLoader.js": "./libs/three/examples/jsm/loaders/STLLoader.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-content">
+        <div class="header-text">
+          <h1 data-i18n="title">Просмотрщик STL</h1>
+          <p data-i18n="subtitle">Загрузите STL-файл, чтобы просмотреть модель в 3D.</p>
+        </div>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </header>
+    <main class="app-main">
+      <section class="controls">
+        <label class="file-input-label">
+          <input id="file-input" type="file" accept=".stl" />
+          <span data-i18n="selectFileButton">Выбрать STL файл</span>
+        </label>
+        <label class="file-input-label secondary">
+          <input id="directory-input" type="file" webkitdirectory multiple />
+          <span data-i18n="selectDirectoryButton">Выбрать папку со STL</span>
+        </label>
+        <button id="clear-button" class="action-button" type="button" data-i18n="clearButton">Очистить</button>
+        <div class="status" id="status" data-i18n="statusIdle">Файл не загружен.</div>
+        <div class="hints">
+          <p data-i18n="hintRotate">Используйте мышь для вращения, колесико — для масштаба, ПКМ — для панорамирования.</p>
+          <p data-i18n="hintReset">Нажмите <kbd>R</kbd>, чтобы сбросить камеру.</p>
+          <p data-i18n="hintLighting">Нажмите <kbd>L</kbd>, чтобы переключить освещение.</p>
+          <p data-i18n="hintDrop">Вы также можете перетащить STL-файл в область просмотра.</p>
+        </div>
+      </section>
+      <section class="gallery-section">
+        <div class="gallery-header">
+          <h2 data-i18n="galleryTitle">Галерея моделей</h2>
+          <span class="gallery-count" id="gallery-count" data-count="0">0 файлов</span>
+        </div>
+        <div id="gallery-empty" class="gallery-empty" data-i18n="galleryEmpty">
+          Выберите папку со STL-файлами, чтобы увидеть галерею.
+        </div>
+        <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer class="app-footer">
+      <small data-i18n="footer">На основе three.js</small>
+    </footer>
+    <div id="viewer-modal" class="viewer-modal" hidden>
+      <div class="viewer-modal__backdrop" id="viewer-backdrop"></div>
+      <div class="viewer-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="viewer-modal-title">
+        <header class="viewer-modal__header">
+          <h2 id="viewer-modal-title" class="viewer-modal__title">Просмотр модели</h2>
+          <button id="viewer-close" type="button" class="viewer-modal__close" aria-label="Close viewer">×</button>
+        </header>
+        <div class="viewer-modal__content">
+          <div class="viewer-container">
+            <div id="viewer" data-drop-label="Перетащите STL-файл"></div>
+          </div>
+        </div>
+        <footer class="viewer-modal__footer">
+          <span data-i18n="modalHint">Используйте мышь для управления моделью. Нажмите Esc, чтобы закрыть.</span>
+        </footer>
+      </div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
+
